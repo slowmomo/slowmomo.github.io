@@ -1,0 +1,13 @@
+---
+// 머리에 새싹이 난 먼지 캐릭터. size는 한 변의 길이(px)입니다.
+import { link } from '../lib/site.js';
+const { size = 120, alt = '' } = Astro.props;
+---
+<span class="dust" style={`--s:${size}px`}>
+  <img src={link('/images/momo-dust.png')} alt={alt} width={size} height={size} />
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M20 38 L20 20" stroke="#6F8F3F" stroke-width="3.2" stroke-linecap="round"></path>
+    <path d="M20 22 C10 22 6 15 6 8 C15 8 20 13 20 22 Z" fill="#6F8F3F"></path>
+    <path d="M20 20 C20 12 25 7 34 6 C34 14 29 20 20 20 Z" fill="#9DBB5A"></path>
+  </svg>
+</span>

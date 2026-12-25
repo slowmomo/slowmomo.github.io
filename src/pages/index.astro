@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Dust from '../components/Dust.astro';
+import PostRow from '../components/PostRow.astro';
+import { site } from '../config.js';
+import { allPosts, link } from '../lib/site.js';
+
+const recent = allPosts.slice(0, site.recentCount);
+---
+<Base>
+  <section class="hero">
+    <Dust size={150} alt="머리에 새싹이 난 먼지 캐릭터" />
+    <div class="hero-text">
+      <h1>{site.headline.map((line) => <span>{line}</span>)}</h1>
+      <p>{site.tagline}</p>
+    </div>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+
+  <section>
+    <h2 class="section-label">최근 글</h2>
+    {recent.map((post) => <PostRow post={post} />)}
+    {recent.length === 0 && <p class="empty">아직 올린 글이 없습니다.</p>}
+    <div class="more"><a class="pill" href={link('/posts/')}>글 모두 보기</a></div>
+  </section>
+
+  <section class="box about-box">
+    <div>
+      <h2>momo는 누구인가요</h2>
+      <p>먼지 한 점(mote)과 이끼(moss)에서 따온 이름입니다. 대단하지 않아도 꺼지지 않는 불씨처럼 계속 쓰려고 합니다.</p>
+    </div>
+    <a class="pill" href={link('/about/')}>이름 이야기 읽기</a>
+  </section>
+</Base>

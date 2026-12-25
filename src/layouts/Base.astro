@@ -1,0 +1,57 @@
+---
+// 모든 화면이 함께 쓰는 틀: 맨 위의 로고와 메뉴, 맨 아래의 저작권 줄
+import '@fontsource/outfit/500.css';
+import '@fontsource/noto-sans-kr/400.css';
+import '@fontsource/noto-sans-kr/500.css';
+import '@fontsource/noto-sans-kr/700.css';
+import '../styles/global.css';
+import Dust from '../components/Dust.astro';
+import { site } from '../config.js';
+import { link } from '../lib/site.js';
+
+const { title, description = site.description, current = '' } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const menu = [
+  { key: 'posts', label: '글', href: link('/posts/') },
+  { key: 'series', label: '시리즈', href: link('/series/') },
+  { key: 'about', label: '소개', href: link('/about/') },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={link('/rss.xml')} />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="logo" href={link('/')} aria-label={`${site.name} 첫 화면`}>
+        <Dust size={46} />
+        <span class="logo-word">{site.name}</span>
+      </a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        {menu.map((m) => (
+          <a href={m.href} aria-current={m.key === current ? 'page' : undefined}><span>{m.label}</span></a>
+        ))}
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer">
+      <span>© {year} {site.name}</span>
+      <span class="links">
+        {site.github && <a href={site.github}>GitHub</a>}
+        <a href={link('/rss.xml')}>새 글 구독(RSS)</a>
+      </span>
+    </footer>
+  </body>
+</html>

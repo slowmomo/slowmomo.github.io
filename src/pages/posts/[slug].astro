@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import { allPosts, findSeries, formatDate, link } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return allPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = post;
+
+// 시리즈에 속한 글이면 몇 번째 편인지와 앞뒤 글을 찾습니다.
+const group = post.series ? findSeries(post.series) : null;
+const index = group ? group.posts.findIndex((p) => p.slug === post.slug) : -1;
+const prev = group && index > 0 ? group.posts[index - 1] : null;
+const next = group && index >= 0 && index < group.posts.length - 1 ? group.posts[index + 1] : null;
+---
+<Base title={post.title} description={post.summary || undefined} current="posts">
+  <article class="article">
+    <div class="meta"><span class="cat">{post.category}</span> · {formatDate(post.date)}</div>
+    <h1>{post.title}</h1>
+
+    {group && (
+      <a class="series-strip" href={link('/series/')}>
+        <b>시리즈 · {group.title}</b>
+        <span>{index + 1}편 / 전체 {group.posts.length}편</span>
+      </a>
+    )}
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {group && (prev || next) && (
+      <nav class="step-nav" aria-label="시리즈의 이전 편과 다음 편">
+        {prev && (
+          <a class="step" href={link(`/posts/${prev.slug}/`)}>
+            <small>← 이전 편</small>
+            <b>{prev.title}</b>
+          </a>
+        )}
+        {next && (
+          <a class="step next" href={link(`/posts/${next.slug}/`)}>
+            <small>다음 편 →</small>
+            <b>{next.title}</b>
+          </a>
+        )}
+      </nav>
+    )}
+
+    {group && (
+      <section class="box toc-box">
+        <h2>이 시리즈의 차례</h2>
+        <Toc posts={group.posts} current={post.slug} />
+      </section>
+    )}
+
+    <div class="back"><a class="pill" href={link('/posts/')}>글 목록으로</a></div>
+  </article>
+</Base>

@@ -1,0 +1,10 @@
+---
+// 글 목록의 한 줄: 분류와 날짜, 제목, 한 줄 요약
+import { link, formatDate } from '../lib/site.js';
+const { post } = Astro.props;
+---
+<a class="post-row" href={link(`/posts/${post.slug}/`)} data-cat={post.category}>
+  <span class="meta"><span class="cat">{post.category}</span> · {formatDate(post.date)}</span>
+  <span class="post-title">{post.title}</span>
+  {post.summary && <span class="post-summary">{post.summary}</span>}
+</a>

@@ -1,0 +1,17 @@
+---
+// 시리즈의 차례. current에 글의 slug를 주면 그 글을 "지금 읽는 글"로 표시합니다.
+import { link } from '../lib/site.js';
+const { posts, current = null } = Astro.props;
+const num = (i) => String(i + 1).padStart(2, '0');
+---
+<ol class="toc">
+  {posts.map((p, i) => (
+    <li>
+      <a href={link(`/posts/${p.slug}/`)} aria-current={p.slug === current ? 'page' : undefined}>
+        <span class="num">{num(i)}</span>
+        <span class="t">{p.title}</span>
+        {p.slug === current && <span class="now">지금 읽는 글</span>}
+      </a>
+    </li>
+  ))}
+</ol>

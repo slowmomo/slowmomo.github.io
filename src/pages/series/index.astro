@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import { series } from '../../lib/site.js';
+
+// 글이 하나라도 있는 시리즈만 보여 줍니다.
+const shown = series.filter((s) => s.posts.length > 0);
+---
+<Base title="시리즈" current="series">
+  <section class="page-head">
+    <div>
+      <h1>시리즈</h1>
+      <p>한 주제를 처음부터 차례대로 읽을 수 있게 묶은 글입니다.</p>
+    </div>
+    <span class="info">시리즈 {shown.length}개</span>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="series-list">
+    {shown.map((s, i) => (
+      <article class="box series-card">
+        <div class="count">{s.posts.length}편</div>
+        <h2>{s.title}</h2>
+        <p>{s.description}</p>
+        <details open={i === 0}>
+          <summary><span class="open-text">차례 보기</span><span class="close-text">차례 접기</span></summary>
+          <Toc posts={s.posts} />
+        </details>
+      </article>
+    ))}
+    {shown.length === 0 && <p class="empty">아직 묶은 시리즈가 없습니다.</p>}
+  </div>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Dust from '../components/Dust.astro';
+import { site } from '../config.js';
+import { allPosts, link } from '../lib/site.js';
+
+// 소개 화면의 본문은 src/posts 안의 글 하나를 그대로 가져옵니다. (config.js의 aboutPost)
+const about = allPosts.find((p) => p.slug === site.aboutPost);
+const Content = about?.Content;
+---
+<Base title="소개" current="about">
+  <section class="page-head">
+    <div>
+      <h1>소개</h1>
+      <p>momo라는 이름과 먼지 캐릭터에 담긴 이야기입니다.</p>
+    </div>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+
+  <article class="article">
+    <div class="about-dust"><Dust size={120} alt="머리에 새싹이 난 먼지 캐릭터" /></div>
+    {about && <h2 style="margin: 18px 0 0; font-size: 22px; font-weight: 700; line-height: 1.4">{about.title}</h2>}
+    <div class="prose">
+      {Content ? <Content /> : <p>소개 글을 준비하고 있습니다.</p>}
+    </div>
+    <div class="back"><a class="pill" href={link('/posts/')}>글 보러 가기</a></div>
+  </article>
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import { allPosts, categories } from '../../lib/site.js';
+---
+<Base title="글" current="posts">
+  <section class="page-head">
+    <div>
+      <h1>글</h1>
+      <p>쓴 글을 모두 모았습니다. 분류를 누르면 그 주제의 글만 볼 수 있습니다.</p>
+    </div>
+    <span class="info">전체 {allPosts.length}편 · 분류 {categories.length}개</span>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="chips" role="group" aria-label="분류로 걸러 보기">
+    <button class="chip" type="button" data-filter="" aria-pressed="true"><span>전체</span></button>
+    {categories.map((c) => (
+      <button class="chip" type="button" data-filter={c} aria-pressed="false"><span>{c}</span></button>
+    ))}
+  </div>
+
+  <div id="post-list">
+    {allPosts.map((post) => <PostRow post={post} />)}
+  </div>
+  {allPosts.length === 0 && <p class="empty">아직 올린 글이 없습니다.</p>}
+</Base>
+
+<script>
+  // 분류 단추를 누르면 그 분류의 글만 남깁니다.
+  const chips = document.querySelectorAll('.chip');
+  const rows = document.querySelectorAll('#post-list .post-row');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const want = chip.getAttribute('data-filter');
+      chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+      rows.forEach((row) => {
+        row.hidden = Boolean(want) && row.getAttribute('data-cat') !== want;
+      });
+    });
+  });
+</script>
