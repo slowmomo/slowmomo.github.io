@@ -66,7 +66,7 @@ order: 1
 | 소개 화면의 본문 | `src/posts/about-momo.md` |
 | 캐릭터 그림 | `public/images/momo-dust.png` |
 
-`src/posts` 안의 `guide-`로 시작하는 세 글은 사용법을 설명하는 예시 글입니다. 익숙해지면 지우고, `src/config.js`의 예시 시리즈도 함께 지우면 됩니다.
+사용법을 설명하던 예시 글 세 편과 예시 시리즈는 블로그에서 뺐습니다. 글 쓰는 방법은 이 문서에 모두 있습니다.
 
 ## GitHub Pages에 올리기
 
