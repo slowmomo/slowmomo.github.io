@@ -15,9 +15,5 @@ export const site = {
 
 // 시리즈 목록입니다. 글의 머리말에 series: '아래의 slug'를 적으면 그 시리즈에 묶입니다.
 export const seriesList = [
-  {
-    slug: 'blog-guide',
-    title: '이 블로그에 글 쓰는 방법 (예시 시리즈)',
-    description: '새 글을 올리고, 분류를 붙이고, 시리즈로 묶는 방법을 차례로 설명합니다. 익숙해지면 지워도 됩니다.',
-  },
+  // 예: { slug: 'my-series', title: '시리즈 제목', description: '한두 문장 소개' },
 ];
