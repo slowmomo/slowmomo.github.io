@@ -3,9 +3,15 @@ import Base from '../layouts/Base.astro';
 import Dust from '../components/Dust.astro';
 import PostRow from '../components/PostRow.astro';
 import { site } from '../config.js';
+import EventTags from '../components/EventTags.astro';
 import { allPosts, link } from '../lib/site.js';
+import { allEvents, formatRange } from '../lib/events.js';
 
 const recent = allPosts.slice(0, site.recentCount);
+
+// 사이트를 만든 날을 기준으로 남은 행사를 넉넉히 담아 두고, 화면에서는 오늘 기준으로 3개만 보여 줍니다.
+const builtOn = new Date().toISOString().slice(0, 10);
+const upcoming = allEvents.filter((e) => !e.canceled && e.end >= builtOn).slice(0, 8);
 ---
 <Base>
   <section class="hero">
@@ -16,6 +22,20 @@ const recent = allPosts.slice(0, site.recentCount);
     </div>
   </section>
   <div class="rule" aria-hidden="true"></div>
+
+  {upcoming.length > 0 && (
+    <section id="upcoming">
+      <h2 class="section-label">다가오는 보안, AI 행사</h2>
+      {upcoming.map((e, i) => (
+        <a class="post-row event-row" href={link(`/events/${e.slug}/`)} data-end={e.end} hidden={i >= 3}>
+          <span class="meta event-line"><span>{formatRange(e)}</span><EventTags event={e} /></span>
+          <span class="post-title">{e.title}</span>
+          <span class="post-summary">{e.place}</span>
+        </a>
+      ))}
+      <div class="more"><a class="pill" href={link('/events/')}>전체 일정 보기</a></div>
+    </section>
+  )}
 
   <section>
     <h2 class="section-label">최근 글</h2>
@@ -32,3 +52,18 @@ const recent = allPosts.slice(0, site.recentCount);
     <a class="pill" href={link('/about/')}>이름 이야기 읽기</a>
   </section>
 </Base>
+
+<script>
+  // 지난 행사는 빼고, 오늘부터 가까운 순서로 3개만 보여 줍니다.
+  const section = document.querySelector<HTMLElement>('#upcoming');
+  if (section) {
+    const now = new Date();
+    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+    let shown = 0;
+    section.querySelectorAll<HTMLElement>('.event-row').forEach((row) => {
+      row.hidden = row.dataset.end! < today || shown >= 3;
+      if (!row.hidden) shown += 1;
+    });
+    section.hidden = shown === 0;
+  }
+</script>
