@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:events": "astro dev --mode drafts"
   },
   "dependencies": {
     "@fontsource/noto-sans-kr": "^5.3.2",

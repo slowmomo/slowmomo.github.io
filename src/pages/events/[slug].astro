@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventTags from '../../components/EventTags.astro';
+import { allEvents, formatRange, googleUrl, pageUrl, siteRoot } from '../../lib/events.js';
+import { formatDate, link } from '../../lib/site.js';
+
+export const getStaticPaths = () => allEvents.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+
+const { event } = Astro.props;
+const root = siteRoot(Astro.site);
+const when = formatRange(event);
+---
+<Base title={event.title} description={`${when}, ${event.place}`} current="events">
+  <article class="article">
+    <EventTags event={event} />
+    <h1>{event.title}</h1>
+    <div class="rule" aria-hidden="true"></div>
+
+    {event.summary && <p class="event-summary">{event.summary}</p>}
+    <dl class="event-facts">
+      <div><dt>날짜</dt><dd>{when}{event.region === '해외' && <small>현지 날짜 기준</small>}</dd></div>
+      <div><dt>장소</dt><dd>{event.place}</dd></div>
+      {event.host && <div><dt>주최</dt><dd>{event.host}</dd></div>}
+      <div><dt>공식 링크</dt><dd><a href={event.url}>{new URL(event.url).host.replace(/^www\./, '')}</a></dd></div>
+      <div><dt>일정 확인</dt><dd>{formatDate(event.checked)}</dd></div>
+    </dl>
+    <p class="event-note">일정은 바뀔 수 있습니다. 신청하거나 이동하기 전에 공식 링크에서 다시 확인해 주세요.</p>
+
+    <div class="event-actions">
+      <a class="pill" href={googleUrl(event, root)}>구글 캘린더에 추가</a>
+      <a class="pill" href={link(`/events/${event.slug}.ics`)} download>캘린더 파일 받기(.ics)</a>
+      <button class="pill" type="button" id="share" data-title={event.title} data-url={pageUrl(event, root)}>링크 공유</button>
+    </div>
+    <p class="event-status" id="share-status" role="status"></p>
+
+    <div class="back"><a class="pill" href={link('/events/')}>행사 목록으로</a></div>
+  </article>
+</Base>
+
+<script>
+  import { copyText } from '../../lib/copy.js';
+  const button = document.querySelector<HTMLButtonElement>('#share')!;
+  const status = document.querySelector('#share-status')!;
+  button.addEventListener('click', async () => {
+    const { title, url } = button.dataset as { title: string; url: string };
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (e) {
+        // 공유 창을 그냥 닫은 경우에는 아무것도 하지 않습니다.
+        if ((e as Error).name === 'AbortError') return;
+      }
+    }
+    status.textContent = (await copyText(url)) ? '링크를 복사했습니다.' : `이 주소를 복사해 주세요: ${url}`;
+  });
+</script>

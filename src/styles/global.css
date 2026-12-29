@@ -9,6 +9,7 @@
   --green: #6f8f3f;
   --green-text: #4e682b;
   --green-light: #9dbb5a;
+  --ochre: #855312;
   --latin: 'Outfit', system-ui, sans-serif;
   --korean: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
@@ -147,6 +148,52 @@ img { max-width: 100%; }
 .back { padding-top: 26px; }
 .about-dust { padding: 4px 0 0; }
 
+/* 행사 캘린더 */
+[hidden] { display: none !important; }
+button.pill { font: inherit; font-weight: 500; cursor: pointer; }
+.event-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-top: 16px; }
+.event-controls .chips { padding-top: 0; }
+.event-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 14px; color: var(--sub); }
+.event-field { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.event-field::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.event-field.is-sec { color: var(--green-text); }
+.event-field.is-ai { color: var(--ochre); }
+.event-canceled { padding: 0 8px; border: 1px solid currentColor; border-radius: 10px; color: var(--ink); font-weight: 500; }
+.event-line { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.event-list .event-month:first-child .section-label { margin-top: 28px; }
+.cal { padding-top: 20px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; }
+.cal-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.cal-move { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.cal-move:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cal-week { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-names { margin-top: 12px; padding-bottom: 6px; font-size: 14px; color: var(--sub); text-align: center; }
+.cal-body .cal-week { grid-template-rows: 32px repeat(var(--lanes), 26px); min-height: 84px; padding-bottom: 8px; border-top: 1px solid var(--line); }
+.cal-body .cal-week:last-child { border-bottom: 1px solid var(--line); }
+.cal-day { grid-row: 1; display: flex; align-items: center; justify-content: center; }
+.cal-day b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-family: var(--latin); font-size: 14px; font-weight: 500; line-height: 1; }
+.cal-day.is-out b { color: #8b8e82; }
+.cal-day.is-today b { background: var(--ink); color: var(--bg); }
+.cal-bar { height: 22px; margin: 2px; padding: 0 8px; border-radius: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 500; line-height: 22px; text-decoration: none; color: #fff; }
+.cal-bar:hover { color: #fff; }
+.cal-bar.is-sec { background: var(--green-text); }
+.cal-bar.is-ai { background: var(--ochre); }
+.cal-legend { display: flex; gap: 14px; margin: 10px 0 0; font-size: 14px; }
+.event-summary { margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: var(--body); }
+.event-facts { margin: 20px 0 0; border-top: 1px solid var(--line); }
+.event-facts div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.event-facts dt { flex: none; width: 76px; color: var(--sub); }
+.event-facts dd { flex: 1; min-width: 0; margin: 0; font-weight: 500; }
+.event-facts small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--sub); }
+.event-facts a { color: var(--green-text); }
+.event-note { margin: 14px 0 0; font-size: 14px; line-height: 1.7; color: var(--sub); }
+.event-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.event-status { min-height: 24px; margin: 8px 0 0; font-size: 14px; color: var(--green-text); }
+.subscribe-box { margin-top: 44px; }
+.subscribe-box h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.subscribe-box > p { margin-top: 6px; margin-bottom: 0; }
+.subscribe-box .event-status { min-height: 0; }
+
 /* 맨 아래 */
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: var(--sub); }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--sub); }
@@ -170,4 +217,9 @@ img { max-width: 100%; }
   .box { padding: 20px; }
   .toc-box { padding: 18px 20px 6px; }
   .site-footer { padding-top: 40px; }
+  .event-controls { flex-direction: column; }
+  /* 좁은 화면의 달력에는 색 막대만 두고, 이름은 바로 아래 목록에서 보여 줍니다. */
+  .cal-body .cal-week { grid-template-rows: 32px repeat(var(--lanes), 9px); min-height: 56px; }
+  .cal-bar { height: 6px; margin: 1px 2px; padding: 0; border-radius: 3px; font-size: 0; pointer-events: none; }
+  .event-actions .pill { flex: 1 1 100%; justify-content: center; }
 }

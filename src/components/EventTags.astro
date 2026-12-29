@@ -1,0 +1,10 @@
+---
+// 행사의 분류(보안, AI)와 국내·해외 표시
+const { event } = Astro.props;
+---
+<span class="event-tags">
+  {event.fields.map((f) => <span class={`event-field ${f === 'AI' ? 'is-ai' : 'is-sec'}`}>{f}</span>)}
+  <span>{event.region}</span>
+  {event.canceled && <span class="event-canceled">취소</span>}
+  {event.draft && <span class="event-canceled">승인 전</span>}
+</span>
