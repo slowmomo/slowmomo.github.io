@@ -210,6 +210,16 @@ button.pill { font: inherit; font-weight: 500; cursor: pointer; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--sub); }
 .site-footer .links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-right: -8px; }
 
+/* 새 글 구독 안내 창 */
+.rss-dialog { width: min(440px, calc(100vw - 40px)); padding: 0; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); }
+.rss-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.rss-dialog[open] { display: block; padding: 24px; }
+.rss-dialog h2 { margin: 0 0 8px; font-size: 20px; }
+.rss-dialog p { margin: 0; }
+.rss-dialog .rss-url { margin: 14px 0; padding: 12px 14px; border-radius: 8px; background: var(--box); overflow-wrap: anywhere; }
+.rss-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rss-dialog .event-status { min-height: 0; }
+
 /* 휴대폰처럼 좁은 화면 */
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
