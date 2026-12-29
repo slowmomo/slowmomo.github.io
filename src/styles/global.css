@@ -116,7 +116,7 @@ img { max-width: 100%; }
 .toc [aria-current='page'] .t { font-weight: 700; }
 
 /* 글 본문 */
-.article { max-width: 680px; padding-top: 44px; }
+.article { padding-top: 44px; }
 .article h1 { margin: 10px 0 0; font-size: 32px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
 .series-strip { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; padding: 10px 16px; border-radius: 10px; background: var(--box); text-decoration: none; color: var(--ink); }
 .series-strip b { font-weight: 500; }
