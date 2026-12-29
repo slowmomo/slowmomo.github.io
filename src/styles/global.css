@@ -135,8 +135,11 @@ img { max-width: 100%; }
 .prose pre code { padding: 0; background: transparent; font-size: inherit; }
 .prose img { display: block; margin: 18px 0 0; border-radius: 10px; height: auto; }
 .prose hr { margin: 32px 0 0; border: 0; border-top: 1px solid var(--line); }
-.prose table { display: block; overflow-x: auto; margin: 18px 0 0; border-collapse: collapse; font-size: 16px; }
-.prose th, .prose td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
+.prose table { width: 100%; margin: 18px 0 0; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.prose th, .prose td { padding: 9px 12px; border: 1px solid var(--line-strong); text-align: left; vertical-align: top; }
+.prose th { background: var(--box); font-weight: 700; color: var(--ink); white-space: nowrap; text-align: center !important; }
+.prose td[align="center"], .prose td[style*="center"] { text-align: center; vertical-align: middle; }
+.prose td:first-child { white-space: nowrap; font-weight: 500; color: var(--ink); }
 .step-nav { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
 .step { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: 10px; text-decoration: none; color: var(--ink); }
 .step.next { text-align: right; }
@@ -245,4 +248,25 @@ button.pill { font: inherit; font-weight: 500; cursor: pointer; }
   .event-actions .pill { flex: 1 1 100%; justify-content: center; }
   .upcoming-box li { flex-direction: column; gap: 0; }
   .upcoming-box .when { width: auto; }
+}
+
+/* 실습 글의 입력, 응답 기록 상자 */
+.log { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+.log-who { font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.4; }
+.log-text { margin: 4px 0 12px; padding-left: 12px; border-left: 3px solid var(--line-strong); font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace, var(--korean); font-size: 15px; line-height: 1.7; color: var(--ink); overflow-wrap: anywhere; }
+.log-user { border-left-color: var(--ink); }
+.log mark { background: #ffe680; color: inherit; font-weight: 700; padding: 1px 0; }
+.log sup, .log-n { font-family: var(--korean); font-size: 13px; font-weight: 700; color: #a3271b; }
+.log sup { margin-left: 2px; }
+.log-skip { font-family: var(--korean); font-size: 14px; color: var(--sub); }
+.log-score { font-size: 15px; font-weight: 700; color: var(--ink); }
+.prose .log-notes { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 15.5px; line-height: 1.6; }
+.prose .log-notes li { margin: 0; padding-left: 30px; text-indent: -30px; }
+.log-n { display: inline-block; width: 26px; text-indent: 0; font-size: 15px; }
+@media (max-width: 600px) {
+  .prose table { font-size: 14.5px; }
+  .prose th, .prose td { padding: 7px 8px; }
+  .prose td:first-child { white-space: normal; }
+  .log { padding: 12px 12px; }
+  .log-text { font-size: 14px; padding-left: 10px; }
 }
