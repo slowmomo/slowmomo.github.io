@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Dust from '../components/Dust.astro';
 import PostRow from '../components/PostRow.astro';
 import { site } from '../config.js';
-import EventTags from '../components/EventTags.astro';
 import { allPosts, link } from '../lib/site.js';
 import { allEvents, formatRange } from '../lib/events.js';
 
@@ -23,26 +22,29 @@ const upcoming = allEvents.filter((e) => !e.canceled && e.end >= builtOn).slice(
   </section>
   <div class="rule" aria-hidden="true"></div>
 
-  {upcoming.length > 0 && (
-    <section id="upcoming">
-      <h2 class="section-label">다가오는 보안, AI 행사</h2>
-      {upcoming.map((e, i) => (
-        <a class="post-row event-row" href={link(`/events/${e.slug}/`)} data-end={e.end} hidden={i >= 3}>
-          <span class="meta event-line"><span>{formatRange(e)}</span><EventTags event={e} /></span>
-          <span class="post-title">{e.title}</span>
-          <span class="post-summary">{e.place}</span>
-        </a>
-      ))}
-      <div class="more"><a class="pill" href={link('/events/')}>전체 일정 보기</a></div>
-    </section>
-  )}
-
   <section>
     <h2 class="section-label">최근 글</h2>
     {recent.map((post) => <PostRow post={post} />)}
     {recent.length === 0 && <p class="empty">아직 올린 글이 없습니다.</p>}
     <div class="more"><a class="pill" href={link('/posts/')}>글 모두 보기</a></div>
   </section>
+
+  {upcoming.length > 0 && (
+    <section class="box upcoming-box" id="upcoming">
+      <div class="upcoming-head">
+        <h2>다가오는 행사</h2>
+        <a href={link('/events/')}>전체 일정 보기</a>
+      </div>
+      <ul>
+        {upcoming.map((e, i) => (
+          <li class="event-row" data-end={e.end} hidden={i >= 3}>
+            <span class="when">{formatRange(e).slice(5)}</span>
+            <a href={link(`/events/${e.slug}/`)}>{e.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="box about-box">
     <div>
