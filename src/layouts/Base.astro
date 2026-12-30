@@ -10,11 +10,12 @@ import { site } from '../config.js';
 import { link } from '../lib/site.js';
 import { siteRoot } from '../lib/events.js';
 
-const { title, description = site.description, current = '' } = Astro.props;
+const { title, description = site.description, current = '', image = '' } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const menu = [
   { key: 'posts', label: '글', href: link('/posts/') },
   { key: 'series', label: '시리즈', href: link('/series/') },
+  { key: 'posters', label: site.postersMenu, href: link('/posters/') },
   { key: 'events', label: '행사 일정', href: link('/events/') },
   { key: 'about', label: '소개', href: link('/about/') },
 ];
@@ -31,6 +32,8 @@ const rssUrl = `${siteRoot(Astro.site)}/rss.xml`;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={`${siteRoot(Astro.site)}${image}`} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={link('/rss.xml')} />
   </head>

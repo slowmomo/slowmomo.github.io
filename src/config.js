@@ -11,6 +11,12 @@ export const site = {
   recentCount: 3,
   // 소개 화면에 본문으로 보여 줄 글의 파일 이름 (src/posts 안, .md 제외)
   aboutPost: 'about-momo',
+  // 포스터 메뉴의 이름
+  postersMenu: '보안 포스터',
+  // 사용 소식과 주제 신청을 받는 설문 주소. 비워 두면 화면에 나오지 않습니다.
+  posterForm: 'https://forms.gle/SRidxCyEEZmgCKag7',
+  // 내려받기 버튼을 누른 횟수를 세는 GoatCounter 이름 (이름.goatcounter.com의 앞부분). 비워 두면 세지 않습니다.
+  goatcounter: 'slowmomo',
 };
 
 // 시리즈 목록입니다. 글의 머리말에 series: '아래의 slug'를 적으면 그 시리즈에 묶입니다.

@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config.js';
+import { posters } from '../../lib/posters.js';
+import { siteRoot } from '../../lib/events.js';
+import { link } from '../../lib/site.js';
+
+const pageUrl = `${siteRoot(Astro.site)}/posters/`;
+const shareText = `회사에서 바로 쓸 수 있는 무료 보안 포스터입니다. 화면 잠금, 의심스러운 메일, 비밀번호와 2단계 인증, AI에 회사 자료 넣기 전 확인까지 네 장이고, 회사 로고와 신고 연락처를 넣을 수 있습니다.\n${pageUrl}`;
+---
+<Base
+  title="회사에서 바로 쓰는 무료 보안 포스터"
+  description="사내 게시판과 메신저에 바로 올리는 직원용 보안 포스터. 로고와 신고 연락처를 넣는 파워포인트도 있습니다."
+  current="posters"
+  image="/images/posters/share.png"
+>
+  <section class="page-head">
+    <div>
+      <h1>회사에서 바로 쓰는 무료 보안 포스터</h1>
+      <p>사내 게시판, 메신저 공지, 모니터에 바로 올릴 수 있는 직원용 포스터입니다. 가입 없이 받으실 수 있습니다.</p>
+    </div>
+    <span class="info">포스터 {posters.length}장</span>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="box poster-terms" id="terms">
+    <h2>이용 조건</h2>
+    <ul>
+      <li>사내에서는 무료로 쓰실 수 있습니다. 출처는 표시하지 않으셔도 됩니다.</li>
+      <li>파일의 판매와 재배포를 금지합니다. 다른 회사나 사람에게 공유하실 때는 이 화면의 주소를 알려 주시기 바랍니다.</li>
+      <li>문구와 그림은 고칠 수 없습니다. 회사용 파일의 로고와 연락처 칸만 채워 쓰실 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <div class="poster-grid">
+    {posters.map((p) => (
+      <section class="poster-card">
+        <a href={link(p.image)} aria-label={`${p.title} 포스터 크게 보기`}>
+          <img src={link(p.image)} width="1000" height="1414" alt={`${p.title} 포스터`} loading="lazy" />
+        </a>
+        <h2>{p.title}</h2>
+        <p>{p.summary}</p>
+        <h3>그대로 쓰기</h3>
+        <div class="poster-files">
+          {p.ready.map((f) => (
+            <a class:list={['pill', { 'is-main': f.main }]} href={link(f.path)} download={f.saveAs} data-goatcounter-click={f.event} aria-label={`${p.title} ${f.label} 받기`}>{f.label}</a>
+          ))}
+        </div>
+        <h3>로고와 연락처 넣기 (파워포인트)</h3>
+        <div class="poster-files">
+          {p.company.map((f) => (
+            <a class="pill" href={link(f.path)} download={f.saveAs} data-goatcounter-click={f.event} aria-label={`${p.title} 회사용 파워포인트 ${f.label} 받기`}>{f.label}</a>
+          ))}
+        </div>
+        <p class="poster-rule">사내 사용 무료, 판매와 재배포 금지</p>
+      </section>
+    ))}
+  </div>
+
+  <section class="box after-box">
+    <div>
+      <h2>도움이 되셨다면 동료에게 알려 주세요</h2>
+      <p>다른 회사의 보안 담당자에게 보낼 소개 문구와 주소를 한 번에 복사합니다.</p>
+      <button class="pill" type="button" id="copy-share" data-text={shareText}>소개 문구와 주소 복사</button>
+      <p class="event-status" id="share-status" role="status"></p>
+    </div>
+    {site.posterForm && (
+      <div>
+        <h2>사용 소식과 주제 신청</h2>
+        <p>포스터를 쓰신 소식이나 다음에 만들었으면 하는 주제를 남겨 주세요. 회사 이름은 적지 않으셔도 됩니다.</p>
+        <a class="pill" href={site.posterForm}>소식, 주제 보내기</a>
+      </div>
+    )}
+  </section>
+
+  {site.goatcounter && (
+    <p class="event-note">이 화면은 방문과 내려받기 횟수를 세려고 GoatCounter를 씁니다. 브라우저 종류, 화면 크기, 접속 지역은 통계로만 모으고, 쿠키를 쓰거나 IP 주소를 저장하지 않습니다.</p>
+  )}
+  {site.goatcounter && (
+    <script is:inline data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+  )}
+</Base>
+
+<script>
+  import { copyText } from '../../lib/copy.js';
+
+  const share = document.querySelector<HTMLButtonElement>('#copy-share')!;
+  share.addEventListener('click', async () => {
+    const done = await copyText(share.dataset.text ?? '');
+    document.querySelector('#share-status')!.textContent = done ? '소개 문구와 주소를 복사했습니다.' : '복사하지 못했습니다. 주소창의 주소를 복사해 주세요.';
+  });
+</script>

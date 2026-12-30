@@ -5,6 +5,7 @@ import PostRow from '../components/PostRow.astro';
 import { site } from '../config.js';
 import { allPosts, link } from '../lib/site.js';
 import { allEvents, formatRange } from '../lib/events.js';
+import { posters } from '../lib/posters.js';
 
 // 소개 글은 날짜와 상관없이 늘 맨 위에 두고, 그 아래에 최근 글을 보여 줍니다.
 const pinned = allPosts.filter((p) => p.slug === site.aboutPost);
@@ -29,6 +30,17 @@ const upcoming = allEvents.filter((e) => !e.canceled && e.end >= builtOn).slice(
     {recent.map((post) => <PostRow post={post} />)}
     {recent.length === 0 && <p class="empty">아직 올린 글이 없습니다.</p>}
     <div class="more"><a class="pill" href={link('/posts/')}>글 모두 보기</a></div>
+  </section>
+
+  <section class="box poster-box">
+    <div>
+      <h2>회사에서 바로 쓰는 무료 보안 포스터</h2>
+      <p>화면 잠금, 의심스러운 메일, 비밀번호, AI까지 네 장입니다. 회사 로고와 신고 연락처를 넣을 수 있습니다.</p>
+    </div>
+    <a class="poster-thumbs" href={link('/posters/')} aria-hidden="true" tabindex="-1">
+      {posters.map((p) => <img src={link(p.image)} width="1000" height="1414" alt="" loading="lazy" />)}
+    </a>
+    <a class="pill" href={link('/posters/')}>포스터 받기</a>
   </section>
 
   {upcoming.length > 0 && (
