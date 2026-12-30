@@ -222,9 +222,7 @@ button.pill { font: inherit; font-weight: 500; cursor: pointer; }
 .poster-files .is-main { background: var(--ink); color: var(--bg); }
 .poster-files .is-main:hover { background: var(--green-text); border-color: var(--green-text); }
 .poster-card .poster-rule { margin-top: 10px; font-size: 14px; }
-.after-box { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 48px; }
-.after-box > div + div { position: relative; }
-.after-box > div + div::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 1px solid #cfd1c5; }
+.after-box { margin-top: 44px; }
 .after-box h2 { margin: 0; font-size: 18px; font-weight: 700; }
 .after-box p { margin: 6px 0 0; line-height: 1.7; color: #45483f; }
 .after-box .pill { margin-top: 16px; }
@@ -279,9 +277,6 @@ button.pill { font: inherit; font-weight: 500; cursor: pointer; }
   .upcoming-box .when { width: auto; }
   .site-nav { gap: 2px; margin-right: -8px; margin-left: -8px; }
   .site-nav a { padding: 0 8px; }
-  .after-box { grid-template-columns: minmax(0, 1fr); }
-  .after-box > div + div { padding-top: 24px; border-top: 1px solid #cfd1c5; }
-  .after-box > div + div::before { content: none; }
   .poster-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

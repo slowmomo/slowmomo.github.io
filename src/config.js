@@ -13,8 +13,6 @@ export const site = {
   aboutPost: 'about-momo',
   // 포스터 메뉴의 이름
   postersMenu: '보안 포스터',
-  // 사용 소식과 주제 신청을 받는 설문 주소. 비워 두면 화면에 나오지 않습니다.
-  posterForm: 'https://forms.gle/SRidxCyEEZmgCKag7',
   // 내려받기 버튼을 누른 횟수를 세는 GoatCounter 이름 (이름.goatcounter.com의 앞부분). 비워 두면 세지 않습니다.
   goatcounter: 'slowmomo',
 };

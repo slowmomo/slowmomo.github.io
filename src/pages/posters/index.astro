@@ -64,13 +64,6 @@ const shareText = `회사에서 바로 쓸 수 있는 무료 보안 포스터입
       <button class="pill" type="button" id="copy-share" data-text={shareText}>소개 문구와 주소 복사</button>
       <p class="event-status" id="share-status" role="status"></p>
     </div>
-    {site.posterForm && (
-      <div>
-        <h2>사용 소식과 주제 신청</h2>
-        <p>포스터를 쓰신 소식이나 다음에 만들었으면 하는 주제를 남겨 주세요. 회사 이름은 적지 않으셔도 됩니다.</p>
-        <a class="pill" href={site.posterForm}>소식, 주제 보내기</a>
-      </div>
-    )}
   </section>
 
   {site.goatcounter && (
