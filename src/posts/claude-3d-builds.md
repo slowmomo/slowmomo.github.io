@@ -57,7 +57,7 @@ Pro, Max, Ultra 요금제에서 쓸 수 있습니다. 대화창에 3D Builds로 
 ![3D 모델의 뒷모습. 둥근 털 뭉치로 채워져 있다](/images/momo-3d-back.png)
 
 <figure style="margin:18px 0 0">
-<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-turn.jpg" aria-label="세 모형을 한 바퀴 돌려 앞, 옆, 뒤를 보여 주는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-turn.mp4" type="video/mp4" /></video>
+<video autoplay controls muted loop playsinline preload="metadata" poster="/images/momo-3d-turn.jpg" aria-label="세 모형을 한 바퀴 돌려 앞, 옆, 뒤를 보여 주는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-turn.mp4" type="video/mp4" /></video>
 <figcaption style="margin-top:6px;font-size:14px">시험 화면에서 세 모형을 돌려 본 영상. 소품에 가려진 구간은 잘라 냈습니다</figcaption>
 </figure>
 
@@ -68,21 +68,21 @@ Pro, Max, Ultra 요금제에서 쓸 수 있습니다. 대화창에 3D Builds로 
 시험 화면(Try it)에서는 세 모형이 책상 위에 놓여 있습니다. 모형과 주변 물건을 끌어서 옮길 수 있습니다. 책상, 책, 작은 집 같은 배경도 함께 만들어졌습니다.
 
 <figure style="margin:18px 0 0">
-<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-desk.jpg" aria-label="책과 작은 집이 있는 책상 전체에서 먼지, 새싹, 작은 나무 모형으로 다가가는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-desk.mp4" type="video/mp4" /></video>
+<video autoplay controls muted loop playsinline preload="metadata" poster="/images/momo-3d-desk.jpg" aria-label="책과 작은 집이 있는 책상 전체에서 먼지, 새싹, 작은 나무 모형으로 다가가는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-desk.mp4" type="video/mp4" /></video>
 <figcaption style="margin-top:6px;font-size:14px">책상 전체에서 세 모형 쪽으로 화면을 확대한 영상</figcaption>
 </figure>
 
 아래는 세 모형과 작은 집을 다른 자리로 옮겨 본 영상입니다. 모형 파일로 옮기는 장면만 따로 만들어서, 실제 화면보다 질감이 단순합니다.
 
 <figure style="margin:18px 0 0">
-<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-move.jpg" aria-label="먼지, 작은 나무, 새싹 모형과 작은 집을 책상 위 다른 자리로 차례로 옮기는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-move.mp4" type="video/mp4" /></video>
+<video autoplay controls muted loop playsinline preload="metadata" poster="/images/momo-3d-move.jpg" aria-label="먼지, 작은 나무, 새싹 모형과 작은 집을 책상 위 다른 자리로 차례로 옮기는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-move.mp4" type="video/mp4" /></video>
 <figcaption style="margin-top:6px;font-size:14px">세 모형을 작은 집 옆으로 옮기는 영상</figcaption>
 </figure>
 
 "쑥쑥 자라기" 버튼을 누르면 새싹이 먼저 올라오고, 이어서 작은 나무가 자랍니다.
 
 <figure style="margin:18px 0 0">
-<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-grow.jpg" aria-label="먼지 머리 위로 새싹과 작은 나무가 차례로 자라는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-grow.mp4" type="video/mp4" /></video>
+<video autoplay controls muted loop playsinline preload="metadata" poster="/images/momo-3d-grow.jpg" aria-label="먼지 머리 위로 새싹과 작은 나무가 차례로 자라는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-grow.mp4" type="video/mp4" /></video>
 <figcaption style="margin-top:6px;font-size:14px">버튼을 눌렀을 때 새싹과 나무가 자라는 영상</figcaption>
 </figure>
 
