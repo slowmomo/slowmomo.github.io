@@ -1,5 +1,10 @@
 # momo 블로그
 
+> [!CAUTION]
+> **모모 그림의 무단 수정, 재배포, 상업적 이용을 금지합니다.**
+>
+> 블로그와 이 저장소에 있는 모모 그림과 영상에 모두 적용됩니다. 보안 포스터는 [포스터 이용 조건](https://slowmomo.github.io/posters/#terms)을 따릅니다.
+
 momo의 개인 블로그 사이트 파일입니다. 글을 마크다운 파일로 쓰면 글 목록, 분류, 시리즈가 자동으로 만들어집니다.
 
 ## 화면 구성
@@ -92,6 +97,7 @@ summary: '한 줄 설명 (없어도 됨)'
 | 사이트 주소 | `astro.config.mjs` |
 | 색, 글자 크기, 간격 | `src/styles/global.css` |
 | 소개 화면의 본문 | `src/posts/about-momo.md` |
+| 소개 화면의 그림 사용 금지 문구 | `src/pages/about.astro` |
 | 캐릭터 그림 | `public/images/momo-dust.png` |
 
 사용법을 설명하던 예시 글 세 편과 예시 시리즈는 블로그에서 뺐습니다. 글 쓰는 방법은 이 문서에 모두 있습니다.

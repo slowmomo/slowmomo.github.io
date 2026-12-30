@@ -19,6 +19,10 @@ const Content = about?.Content;
 
   <article class="article">
     <div class="about-dust"><Dust size={120} alt="머리에 새싹이 난 먼지 캐릭터" /></div>
+    <aside class="art-notice" aria-label="모모 그림 이용 조건">
+      <strong>모모 그림의 무단 수정, 재배포, 상업적 이용을 금지합니다.</strong>
+      <p>블로그와 GitHub 저장소에 있는 모모 그림과 영상에 모두 적용됩니다. 보안 포스터는 <a href={link('/posters/#terms')}>포스터 이용 조건</a>을 따릅니다.</p>
+    </aside>
     {about && <h2 style="margin: 18px 0 0; font-size: 22px; font-weight: 700; line-height: 1.4">{about.title}</h2>}
     <div class="prose">
       {Content ? <Content /> : <p>소개 글을 준비하고 있습니다.</p>}

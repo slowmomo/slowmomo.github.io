@@ -10,6 +10,7 @@
   --green-text: #4e682b;
   --green-light: #9dbb5a;
   --ochre: #855312;
+  --red: #b3201a;
   --latin: 'Outfit', system-ui, sans-serif;
   --korean: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
@@ -150,6 +151,10 @@ img { max-width: 100%; }
 .toc-box .toc { margin-top: 0; }
 .back { padding-top: 26px; }
 .about-dust { padding: 4px 0 0; }
+/* 모모 그림 무단 사용 금지 문구 */
+.art-notice { margin: 20px 0 32px; padding: 20px 24px; border: 2px solid var(--red); border-radius: 10px; background: #fbeae7; }
+.art-notice strong { display: block; font-size: 22px; font-weight: 700; line-height: 1.45; color: var(--red); }
+.art-notice p { margin: 8px 0 0; line-height: 1.7; color: var(--body); }
 
 /* 행사 캘린더 */
 [hidden] { display: none !important; }
