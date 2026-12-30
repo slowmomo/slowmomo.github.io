@@ -67,7 +67,17 @@ Pro, Max, Ultra 요금제에서 쓸 수 있습니다. 대화창에 3D Builds로 
 
 시험 화면(Try it)에서는 세 모형이 책상 위에 놓여 있습니다. 모형과 주변 물건을 끌어서 옮길 수 있습니다. 책상, 책, 작은 집 같은 배경도 함께 만들어졌습니다.
 
-![책과 작은 집이 있는 책상 위에 먼지, 새싹, 작은 나무 모형이 놓인 장면](/images/momo-3d-desk.jpg)
+<figure style="margin:18px 0 0">
+<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-desk.jpg" aria-label="책과 작은 집이 있는 책상 전체에서 먼지, 새싹, 작은 나무 모형으로 다가가는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-desk.mp4" type="video/mp4" /></video>
+<figcaption style="margin-top:6px;font-size:14px">책상 전체에서 세 모형 쪽으로 화면을 확대한 영상</figcaption>
+</figure>
+
+아래는 세 모형과 작은 집을 다른 자리로 옮겨 본 영상입니다. 모형 파일로 옮기는 장면만 따로 만들어서, 실제 화면보다 질감이 단순합니다.
+
+<figure style="margin:18px 0 0">
+<video controls muted loop playsinline preload="metadata" poster="/images/momo-3d-move.jpg" aria-label="먼지, 작은 나무, 새싹 모형과 작은 집을 책상 위 다른 자리로 차례로 옮기는 영상" style="display:block;width:100%;height:auto;border-radius:10px"><source src="/images/momo-3d-move.mp4" type="video/mp4" /></video>
+<figcaption style="margin-top:6px;font-size:14px">세 모형을 작은 집 옆으로 옮기는 영상</figcaption>
+</figure>
 
 "쑥쑥 자라기" 버튼을 누르면 새싹이 먼저 올라오고, 이어서 작은 나무가 자랍니다.
 
@@ -93,9 +103,9 @@ Pro, Max, Ultra 요금제에서 쓸 수 있습니다. 대화창에 3D Builds로 
 
 ## 마무리
 
-그림으로만 있던 먼지가 자라나는 과정을 생생하게 볼 수 있어서 좋았습니다. 다만 3D로 표현된 캐릭터가 원본 그림의 느낌을 그대로 살리지는 못해 아쉬웠습니다.
+그림으로만 있던 먼지가 자라나는 과정을 생생하게 볼 수 있어서 좋았습니다. 다만 부드럽고 몽글몽글한 모모 캐릭터의 원본 느낌을 그대로 살리는 데는 아쉬움이 있었습니다.
 
-출력까지 해 보면 여기에 이어 적겠습니다.
+그래도 사람이 평소에 쓰는 말로 간단하게 요청하면 3D 디자인이 나온다는 점에서, AI의 발전을 실감할 수 있었습니다.
 
 ## 참고 자료
 
