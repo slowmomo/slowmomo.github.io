@@ -93,5 +93,9 @@ const rssUrl = `${siteRoot(Astro.site)}/rss.xml`;
         });
       }
     </script>
+    <!-- 방문 집계. 모든 화면에서 한 번씩만 세도록 이 파일에만 둡니다. 이름은 config.js의 goatcounter입니다. -->
+    {site.goatcounter && (
+      <script is:inline data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
+    )}
   </body>
 </html>

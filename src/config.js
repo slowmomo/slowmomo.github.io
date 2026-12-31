@@ -13,7 +13,7 @@ export const site = {
   aboutPost: 'about-momo',
   // 포스터 메뉴의 이름
   postersMenu: '보안 포스터',
-  // 내려받기 버튼을 누른 횟수를 세는 GoatCounter 이름 (이름.goatcounter.com의 앞부분). 비워 두면 세지 않습니다.
+  // 모든 화면의 방문과 포스터 내려받기 횟수를 세는 GoatCounter 이름 (이름.goatcounter.com의 앞부분). 비워 두면 세지 않습니다.
   goatcounter: 'slowmomo',
 };
 
