@@ -1,7 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Toc from '../../components/Toc.astro';
-import { allPosts, findSeries, formatDate, link } from '../../lib/site.js';
+import Dust from '../../components/Dust.astro';
+import PostRow from '../../components/PostRow.astro';
+import { site } from '../../config.js';
+import { allPosts, findSeries, formatDate, link, relatedPosts } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return allPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -15,11 +18,20 @@ const group = post.series ? findSeries(post.series) : null;
 const index = group ? group.posts.findIndex((p) => p.slug === post.slug) : -1;
 const prev = group && index > 0 ? group.posts[index - 1] : null;
 const next = group && index >= 0 && index < group.posts.length - 1 ? group.posts[index + 1] : null;
+
+// 제목이 한 줄에 다 들어가지 않으면 콜론(:) 뒤에서 먼저 줄을 바꿉니다.
+const titleParts = post.title.split(/(?<=:) /);
+
+// 글 끝에 이어서 읽을 글을 두 편까지 보여 줍니다.
+const related = relatedPosts(post);
 ---
-<Base title={post.title} description={post.summary || undefined} current="posts">
-  <article class="article">
-    <div class="meta"><span class="cat">{post.category}</span> · {formatDate(post.date)}</div>
-    <h1>{post.title}</h1>
+<Base title={post.title} description={post.summary || undefined} current="posts" image={`/og/${post.slug}.png`} type="article">
+  <article class="article post">
+    <h1>{titleParts.map((part, i) => <>{i > 0 && ' '}<span>{part}</span></>)}</h1>
+    <div class="post-info">
+      <span class="by"><b>{site.name}</b> · {formatDate(post.date)}</span>
+      <span class="tag">{post.category}</span>
+    </div>
 
     {group && (
       <a class="series-strip" href={link('/series/')}>
@@ -27,7 +39,6 @@ const next = group && index >= 0 && index < group.posts.length - 1 ? group.posts
         <span>{index + 1}편 / 전체 {group.posts.length}편</span>
       </a>
     )}
-    <div class="rule" aria-hidden="true"></div>
 
     <div class="prose">
       <Content />
@@ -54,6 +65,29 @@ const next = group && index >= 0 && index < group.posts.length - 1 ? group.posts
       <section class="box toc-box">
         <h2>이 시리즈의 차례</h2>
         <Toc posts={group.posts} current={post.slug} />
+      </section>
+    )}
+
+    <section class="writer">
+      <div class="rule" aria-hidden="true"></div>
+      <div class="writer-row">
+        <Dust size={84} />
+        <div>
+          <b>{site.name}</b>
+          <p>{site.tagline}</p>
+          <p class="writer-links">
+            <a href={link('/about/')}>소개</a>
+            {site.github && <a href={site.github}>GitHub</a>}
+            <a href={link('/subscribe/')}>새 글 구독(RSS)</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>함께 읽을 글</h2>
+        {related.map((p) => <PostRow post={p} />)}
       </section>
     )}
 

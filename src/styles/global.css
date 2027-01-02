@@ -151,6 +151,28 @@ img { max-width: 100%; }
 .back { padding-top: 26px; }
 .about-dust { padding: 4px 0 0; }
 
+/* 글 화면: 큰 제목과 넓은 여백, 글 끝의 글쓴이 소개와 함께 읽을 글 */
+.post { padding-top: 64px; }
+.post h1 { margin: 0; text-wrap: balance; font-size: 46px; letter-spacing: -0.02em; }
+.post h1 span { display: inline-block; }
+.post-info { margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; color: var(--sub); }
+.post-info b { color: var(--ink); }
+.tag { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 16px; background: var(--box); color: var(--green-text); font-size: 15px; font-weight: 500; }
+.post .prose { padding-top: 38px; }
+.post .prose > p, .post .prose > ul, .post .prose > ol { margin-top: 24px; }
+.post .prose h2 { margin-top: 72px; font-size: 32px; letter-spacing: -0.015em; }
+.post .prose h3 { margin-top: 52px; font-size: 23px; line-height: 1.5; }
+.post .prose > table, .post .prose img, .post .prose > .log { margin-top: 28px; }
+.writer { margin-top: 96px; }
+.writer .rule { margin: 0; }
+.writer-row { display: flex; align-items: center; gap: 20px; padding-top: 36px; }
+.writer-row b { font-size: 20px; }
+.writer-row p { margin: 4px 0 0; color: var(--sub); }
+.writer-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.writer-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--green-text); }
+.related { margin-top: 56px; }
+.related h2 { margin: 0; font-size: 20px; font-weight: 700; }
+
 /* 행사 캘린더 */
 [hidden] { display: none !important; }
 button.pill { font: inherit; font-weight: 500; cursor: pointer; }
@@ -265,6 +287,13 @@ button.pill { font: inherit; font-weight: 500; cursor: pointer; }
   .page-head h1, .article h1 { font-size: 26px; }
   .article { padding-top: 28px; }
   .prose { font-size: 17px; line-height: 1.8; }
+  .post { padding-top: 44px; }
+  .post h1 { font-size: 35px; }
+  .post-info { margin-top: 24px; }
+  .post .prose { padding-top: 28px; }
+  .post .prose h2 { margin-top: 60px; font-size: 27px; }
+  .post .prose h3 { margin-top: 44px; font-size: 21px; }
+  .writer { margin-top: 72px; }
   .box { padding: 20px; }
   .toc-box { padding: 18px 20px 6px; }
   .site-footer { padding-top: 40px; }

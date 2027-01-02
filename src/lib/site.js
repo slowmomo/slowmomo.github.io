@@ -1,4 +1,4 @@
-import { seriesList } from '../config.js';
+import { seriesList, site } from '../config.js';
 
 // 주소 앞에 붙는 기본 경로 (astro.config.mjs의 base)
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -47,3 +47,11 @@ export const series = seriesList.map((s) => ({
 }));
 
 export const findSeries = (slug) => series.find((s) => s.slug === slug) ?? null;
+
+// 글 끝에 보여 줄 글을 고릅니다. 같은 분류의 글을 먼저, 그다음 최신 글 순서로 보여 줍니다.
+// 소개 글은 글쓴이 소개에 링크가 있고, 같은 시리즈의 글은 차례에 나오므로 뺍니다.
+export const relatedPosts = (post, count = 2) =>
+  allPosts
+    .filter((p) => p.slug !== post.slug && p.slug !== site.aboutPost && !(post.series && p.series === post.series))
+    .sort((a, b) => (b.category === post.category) - (a.category === post.category))
+    .slice(0, count);

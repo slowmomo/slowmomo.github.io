@@ -10,7 +10,7 @@ import { site } from '../config.js';
 import { link } from '../lib/site.js';
 import { siteRoot } from '../lib/events.js';
 
-const { title, description = site.description, current = '', image = '' } = Astro.props;
+const { title, description = site.description, current = '', image = '/og/site.png', type = 'website' } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const menu = [
   { key: 'posts', label: '글', href: link('/posts/') },
@@ -31,7 +31,7 @@ const rssUrl = `${siteRoot(Astro.site)}/rss.xml`;
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     {image && <meta property="og:image" content={`${siteRoot(Astro.site)}${image}`} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
